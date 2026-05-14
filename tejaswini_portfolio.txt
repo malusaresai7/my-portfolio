@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejaswini Malusare — Brand & Creative Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #8B1A1A;
+    --red-light: #C0392B;
+    --red-pale: #F5E6E6;
+    --black: #0A0A0A;
+    --off-black: #111111;
+    --dark: #1A1A1A;
+    --mid: #2C2C2C;
+    --grey: #888;
+    --light-grey: #F0EDEA;
+    --white: #FAFAF8;
+    --cream: #F7F4F0;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: clamp(8rem, 18vw, 18rem);
+    font-weight: 900;
+    color: rgba(139,26,26,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--red-light);
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-meta {
+    display: flex; gap: 2.5rem; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .hero-divider {
+    width: 1px; height: 48px;
+    background: rgba(255,255,255,0.15);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; right: 3rem;
+    writing-mode: vertical-rl;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    animation: fadeUp 0.8s 1.2s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--red-light); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-black); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-left p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .about-left p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+  .about-right { padding-top: 1rem; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-card:hover {
+    border-color: rgba(139,26,26,0.5);
+    background: rgba(139,26,26,0.06);
+  }
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .skill-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .skill-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--black); }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0 3rem 2.5rem;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 3.5rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red-light);
+  }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+    padding-top: 0.2rem;
+  }
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .exp-role {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 1rem;
+  }
+  .exp-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── BRANDS ── */
+  #brands { background: var(--off-black); }
+  .category-tabs {
+    display: flex; gap: 0; margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .cat-tab {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    background: none;
+    border-top: none; border-left: none; border-right: none;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .cat-tab.active {
+    color: var(--white);
+    border-bottom-color: var(--red-light);
+  }
+  .cat-tab:hover { color: rgba(255,255,255,0.8); }
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .brand-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red-light);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .brand-card:hover {
+    border-color: rgba(139,26,26,0.3);
+    background: rgba(139,26,26,0.04);
+    transform: translateY(-2px);
+  }
+  .brand-card:hover::before { transform: scaleX(1); }
+  .brand-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .brand-type {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 1rem;
+  }
+  .brand-what {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .brand-work {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+  .brand-category-panel { display: none; }
+  .brand-category-panel.active { display: block; }
+
+  /* ── CAMPAIGNS ── */
+  #campaigns { background: var(--black); }
+  .campaign-list { display: flex; flex-direction: column; gap: 0; }
+  .campaign-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.2s;
+  }
+  .campaign-item:hover {
+    background: rgba(255,255,255,0.02);
+    margin: 0 -1rem;
+    padding-left: 1rem; padding-right: 1rem;
+    border-radius: 8px;
+  }
+  .campaign-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgba(139,26,26,0.3);
+    line-height: 1;
+  }
+  .campaign-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .campaign-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+  .campaign-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--red-light);
+    background: rgba(139,26,26,0.12);
+    border: 1px solid rgba(139,26,26,0.25);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-top: 0.2rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--red);
+    text-align: center;
+    padding: 8rem 3rem;
+  }
+  #contact .section-label { color: rgba(255,255,255,0.6); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-title em { color: rgba(255,255,255,0.5); font-style: italic; }
+  .contact-desc {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+  .contact-links {
+    display: flex; gap: 1.5rem; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+  .contact-link-primary {
+    background: var(--white);
+    color: var(--red);
+  }
+  .contact-link-primary:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+  }
+  .contact-link-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .contact-link-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── DIVIDER ── */
+  .red-rule {
+    width: 48px; height: 3px;
+    background: var(--red-light);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Tejaswini Malusare</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#campaigns">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">BRANDS</div>
+  <p class="hero-eyebrow">Brand &amp; Creative Strategist · Mumbai</p>
+  <h1 class="hero-name">
+    Tejaswini<br>
+    <em>Malusare.</em>
+  </h1>
+  <p class="hero-tagline">
+    I build brand worlds — from strategy and campaigns to identity and content. Across every category, at every scale.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <span class="hero-stat-num">20+</span>
+      <span class="hero-stat-label">Brands</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">6+</span>
+      <span class="hero-stat-label">Categories</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">3+</span>
+      <span class="hero-stat-label">Years</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">₹1.2Cr+</span>
+      <span class="hero-stat-label">Media Managed</span>
+    </div>
+  </div>
+  <p class="hero-scroll">Scroll ↓</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 — About</p>
+  <h2 class="section-title">The person<br>behind the <em>brands.</em></h2>
+  <div class="about-grid">
+    <div class="about-left">
+      <p>
+        I'm Tejaswini — a creative professional who's spent the last few years <strong>living and breathing brands.</strong> My work spans social media, campaigns, print, digital, influencer marketing, and brand building — and what I love most is that no two projects have ever looked the same.
+      </p>
+      <p>
+        One week I'm shaping the launch language for a real estate development, the next I'm building an influencer strategy for a wellness brand entering a new category. <strong>That variety is what keeps me sharp.</strong>
+      </p>
+      <p>
+        I've had the chance to work with brands across some pretty different worlds — global industrial companies, FMCG giants, homegrown startups, financial services firms, and everything in between. What ties it all together is a genuine curiosity about what makes each brand tick, and a commitment to creating work that actually connects with people.
+      </p>
+      <p>
+        I don't just execute — I get involved. In the brief, the concept, the creative conversation, and the final output. I care about the details, I care about the story, and I care about whether the work is doing what it's supposed to do.
+      </p>
+    </div>
+    <div class="about-right">
+      <div class="red-rule"></div>
+      <p class="section-label" style="margin-bottom: 1.5rem;">What I bring to the table</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">◈</div>
+          <p class="skill-name">Brand Strategy</p>
+          <p class="skill-desc">Positioning, tone of voice, launch strategy, and brand architecture across categories.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">◉</div>
+          <p class="skill-name">Social Media</p>
+          <p class="skill-desc">Content calendars, platform strategy, community management, and performance tracking.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">◎</div>
+          <p class="skill-name">Campaign Management</p>
+          <p class="skill-desc">End-to-end execution — paid, organic, influencer, and on-ground activations.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">◇</div>
+          <p class="skill-name">Creative Direction</p>
+          <p class="skill-desc">Briefing, concept development, collateral oversight, and brand identity work.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">◈</div>
+          <p class="skill-name">Influencer Marketing</p>
+          <p class="skill-desc">Creator identification, briefing, campaign strategy, and full-cycle rollout.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">◉</div>
+          <p class="skill-name">Print & Digital</p>
+          <p class="skill-desc">Collaterals, OOH, newspaper ads, event assets, and website projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">02 — Experience</p>
+  <h2 class="section-title">Where I've<br><em>grown.</em></h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-period">2022 — Present</div>
+      <div>
+        <p class="exp-company">Markenzo Worldwide</p>
+        <p class="exp-role">Social Media Account Executive</p>
+        <p class="exp-desc">
+          Managed a portfolio of 20+ brands across real estate, FMCG, B2B, and lifestyle — handling the full scope of each account independently. From writing briefs and shaping campaign strategy to coordinating creative teams, managing client relationships, and tracking performance. Ran paid campaigns worth ₹80L and ₹40L for a single client in a single quarter. Was involved in influencer marketing, brand launches, event production, and website projects. Not just communications — in the room when creative decisions were being made.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">2021 — 2022</div>
+      <div>
+        <p class="exp-company">Zik Digital</p>
+        <p class="exp-role">Social Media Executive → Team Lead</p>
+        <p class="exp-desc">
+          Started as an executive building content frameworks and managing brand presence across platforms for multiple clients. Grew into a team lead role — guiding a team of executives on campaign execution, providing creative direction, and developing content strategies that aligned with each brand's voice and objectives. This is where client servicing instincts and team leadership began to develop in parallel.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">2020 — 2021</div>
+      <div>
+        <p class="exp-company">The Bombay Digital Company</p>
+        <p class="exp-role">Intern</p>
+        <p class="exp-desc">
+          First exposure to agency life — hands-on with content creation, scheduling, and performance reporting from day one. This is where the love for brands and the craft of communication began.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <p class="section-label">03 — Brand Portfolio</p>
+  <h2 class="section-title">20+ brands.<br><em>One thread.</em></h2>
+
+  <div class="category-tabs">
+    <button class="cat-tab active" onclick="showCategory('realestate', this)">Real Estate</button>
+    <button class="cat-tab" onclick="showCategory('fmcg', this)">FMCG & Wellness</button>
+    <button class="cat-tab" onclick="showCategory('b2b', this)">B2B & Tech</button>
+    <button class="cat-tab" onclick="showCategory('corporates', this)">Corporates</button>
+    <button class="cat-tab" onclick="showCategory('lifestyle', this)">Lifestyle & Startups</button>
+  </div>
+
+  <!-- Real Estate -->
+  <div class="brand-category-panel active" id="cat-realestate">
+    <div class="brand-grid">
+      <div class="brand-card">
+        <p class="brand-num">01</p>
+        <p class="brand-name">Mayfair</p>
+        <p class="brand-type">Residential Real Estate · Mumbai</p>
+        <p class="brand-what">A Mumbai-based residential developer building thoughtfully designed living spaces across key city suburbs, with projects including a notable Mira Road development.</p>
+        <p class="brand-work">Shaped the launch identity and brand language for their Mira Road project — from print collaterals and creative direction to involvement in naming the development itself.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">02</p>
+        <p class="brand-name">Romell</p>
+        <p class="brand-type">Real Estate Developer · Mumbai</p>
+        <p class="brand-what">An established Mumbai developer known for residential and commercial properties that balance lifestyle aspirations with practical value — apartments, townships, and mixed-use spaces.</p>
+        <p class="brand-work">Managed social media creatives and print collaterals including newspaper ads and OOH placements for a new project launch.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">03</p>
+        <p class="brand-name">CREDAI</p>
+        <p class="brand-type">Industry Association · National</p>
+        <p class="brand-what">The apex body representing private real estate developers across India — with members spanning over 200 cities, central to shaping policy and industry standards in Indian real estate.</p>
+        <p class="brand-work">Created all collateral for their high-profile annual events — digital formats, print materials, and event assets for one of the most significant gatherings in Indian property.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">04</p>
+        <p class="brand-name">LID Infra</p>
+        <p class="brand-type">Infrastructure & Development</p>
+        <p class="brand-what">An infrastructure and development company working across civil projects and real estate development, with a growing focus on building a stronger digital presence.</p>
+        <p class="brand-work">End-to-end social media partner — managing content, strategy, and website development to build their complete digital presence from the ground up.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FMCG -->
+  <div class="brand-category-panel" id="cat-fmcg">
+    <div class="brand-grid">
+      <div class="brand-card">
+        <p class="brand-num">01</p>
+        <p class="brand-name">Herbalife</p>
+        <p class="brand-type">Global Nutrition & Wellness</p>
+        <p class="brand-what">A global nutrition company in 90+ countries offering supplements, weight management, energy, and personal care products — with a massive direct sales community and large-scale events in India including Extravaganza and INX.</p>
+        <p class="brand-work">End-to-end agency partner for 3–4 years. Social media, print, event collaterals, paid campaigns of ₹80L and ₹40L, and the complete influencer rollout for their Ritzy Life skincare launch.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">02</p>
+        <p class="brand-name">Celin</p>
+        <p class="brand-type">Legacy Consumer Brand · Digital Entry</p>
+        <p class="brand-what">A legacy Indian consumer brand with over nine years of market presence, now making a deliberate transition into digital — building online presence and engaging new audiences for the first time.</p>
+        <p class="brand-work">Brought on as social media partner to build their digital presence from scratch — content strategy, platform setup, and influencer marketing planning underway.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">03</p>
+        <p class="brand-name">Dairy Day</p>
+        <p class="brand-type">Dairy & FMCG · Quick Commerce</p>
+        <p class="brand-what">An Indian dairy and FMCG brand expanding aggressively onto quick commerce platforms like Blinkit and Zepto across multiple cities, while deepening roots through on-ground activations.</p>
+        <p class="brand-work">Managed their multi-city quick commerce platform launch and led the on-ground activation strategy in Hyderabad.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">04</p>
+        <p class="brand-name">Strand Life Genomics</p>
+        <p class="brand-type">Genomic Wellness · Healthtech</p>
+        <p class="brand-what">A pioneering genomic wellness company offering DNA-based health insights — operating at the intersection of science and lifestyle to help people make more informed health decisions.</p>
+        <p class="brand-work">Built a full wellness influencer marketing strategy from scratch — creator mapping, campaign design, and rollout planning for a first-of-its-kind health category.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B -->
+  <div class="brand-category-panel" id="cat-b2b">
+    <div class="brand-grid">
+      <div class="brand-card">
+        <p class="brand-num">01</p>
+        <p class="brand-name">Alfa Laval</p>
+        <p class="brand-type">Industrial Equipment · Sweden HQ</p>
+        <p class="brand-what">A Swedish multinational founded in 1883 and a global leader in heat transfer, separation, and fluid handling — serving food, pharma, energy, marine, and HVAC sectors across 100+ countries.</p>
+        <p class="brand-work">Created internal employee communication creatives and videos alongside social media content — requiring strong B2B sensibility and precision with global brand standards.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">02</p>
+        <p class="brand-name">Xtend</p>
+        <p class="brand-type">B2B · US Market Leader, India Entry</p>
+        <p class="brand-what">A B2B brand and category leader in the United States, now making a strategic entry into India — one of the world's fastest-growing markets — with the challenge of building brand equity in a completely new geography.</p>
+        <p class="brand-work">Built the India market entry strategy — social media retainer, influencer marketing plan, and brand communication framework to establish a US success story in a new market.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">03</p>
+        <p class="brand-name">Axcend</p>
+        <p class="brand-type">Technology & Software</p>
+        <p class="brand-what">A technology and software solutions company offering digital products and services to businesses — focused on building efficient, user-friendly digital tools for modern operations.</p>
+        <p class="brand-work">Delivered their full website end-to-end — from design coordination and content architecture to final launch.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">04</p>
+        <p class="brand-name">Mitsui</p>
+        <p class="brand-type">Japanese Multinational Conglomerate</p>
+        <p class="brand-what">One of Japan's most prominent conglomerates — with roots going back centuries and operations spanning infrastructure, chemicals, energy, food, retail, and financial services across nearly every major global market.</p>
+        <p class="brand-work">Managed their SEO project — overseeing deliverables, timelines, and client communications throughout the engagement.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">05</p>
+        <p class="brand-name">Jio-BP</p>
+        <p class="brand-type">Energy & Fuel Retail · JV</p>
+        <p class="brand-what">A joint venture between Reliance Industries and BP — launched to modernise fuel retail in India with a growing network of petrol stations, mobility hubs, and EV charging infrastructure across the country.</p>
+        <p class="brand-work">End-to-end campaign partner — managing all campaigns and creating associated collaterals for a high-profile brand requiring precise brand alignment.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporates -->
+  <div class="brand-category-panel" id="cat-corporates">
+    <div class="brand-grid">
+      <div class="brand-card">
+        <p class="brand-num">01</p>
+        <p class="brand-name">HUL</p>
+        <p class="brand-type">FMCG Giant · Simple Micellar Water</p>
+        <p class="brand-what">Hindustan Unilever — one of India's largest consumer goods companies with 50+ brands across home care, personal care, and food. A benchmark for brand building and marketing in India.</p>
+        <p class="brand-work">Created a brand video for HUL's Simple Micellar Water skincare product for internal brand circulation — adhering to global brand standards throughout.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">02</p>
+        <p class="brand-name">MakeMyTrip</p>
+        <p class="brand-type">Travel Platform · India's #1</p>
+        <p class="brand-what">India's leading online travel company — offering flights, hotels, holiday packages, and transport booking to millions of customers. A household name that set the template for digital travel in India.</p>
+        <p class="brand-work">Produced internal communication creatives and social media content — managing brand tone and consistency for one of India's most recognisable digital brands.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">03</p>
+        <p class="brand-name">Prudential</p>
+        <p class="brand-type">Financial Services & Insurance</p>
+        <p class="brand-what">A leading international financial services group with a significant Asia presence — known in India through ICICI Prudential Life Insurance, one of the country's largest private life insurers.</p>
+        <p class="brand-work">Designed internal communication and circular creatives — precision-led work requiring a formal tone and strict adherence to regulatory brand guidelines.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lifestyle -->
+  <div class="brand-category-panel" id="cat-lifestyle">
+    <div class="brand-grid">
+      <div class="brand-card">
+        <p class="brand-num">01</p>
+        <p class="brand-name">Breathe</p>
+        <p class="brand-type">Lifestyle Brand</p>
+        <p class="brand-what">A homegrown lifestyle brand built around mindful, intentional living — speaking to a growing audience of wellness-conscious urban consumers with a strong visual identity and clear point of view.</p>
+        <p class="brand-work">Full-service creative partner — print collaterals, social media strategy and execution, and complete website development.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">02</p>
+        <p class="brand-name">Unlock</p>
+        <p class="brand-type">Startup · Built from Scratch</p>
+        <p class="brand-what">A new-age startup entering a competitive space with a fresh perspective and digital-first identity — a rare blank canvas opportunity that required building everything from the ground up.</p>
+        <p class="brand-work">Built the entire brand from scratch — complete brand identity, visual language, tone of voice, website, and social media presence.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">03</p>
+        <p class="brand-name">Monica Alcobev</p>
+        <p class="brand-type">Alcoholic Beverages · Global</p>
+        <p class="brand-what">An alcoholic beverages brand with a presence that extends beyond India to global markets — operating in a highly competitive, regulated industry where visual storytelling and occasion-led marketing define the brand.</p>
+        <p class="brand-work">Produced Christmas and Diwali campaign assets annually for global circulation — high-production-standard work distributed internationally.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">04</p>
+        <p class="brand-name">Dream VC</p>
+        <p class="brand-type">Venture Capital</p>
+        <p class="brand-what">A venture capital firm focused on backing early-stage startups — building credibility and thought leadership through content and social media in a space where reputation is everything.</p>
+        <p class="brand-work">Built a polished, authoritative digital presence — content strategy and social media management to establish the firm's voice in the startup ecosystem.</p>
+      </div>
+      <div class="brand-card">
+        <p class="brand-num">05</p>
+        <p class="brand-name">Swiggy Dineout</p>
+        <p class="brand-type">Food-Tech · Dining Discovery</p>
+        <p class="brand-what">Swiggy's dining discovery and restaurant booking platform — connecting consumers to curated dining experiences across Indian cities, backed by the reach and trust of India's largest food-tech ecosystem.</p>
+        <p class="brand-work">Created partner restaurant collaterals for a short-form campaign — quick-turnaround execution for one of India's most prominent platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+  <p class="section-label">04 — Campaign Highlights</p>
+  <h2 class="section-title">Work that<br><em>moved things.</em></h2>
+  <div class="campaign-list">
+
+    <div class="campaign-item">
+      <p class="campaign-num">01</p>
+      <div>
+        <p class="campaign-title">Herbalife — Paid Media at Scale</p>
+        <p class="campaign-desc">Managed two back-to-back paid campaigns — ₹80L and ₹40L — entirely end-to-end. This wasn't just execution: shaped the media strategy, determined platform mix and messaging hierarchy, briefed creative assets, managed media execution, and tracked performance throughout. The campaign continuity across multiple years speaks to the depth of the relationship built with this client.</p>
+      </div>
+      <span class="campaign-tag">Paid Media</span>
+    </div>
+
+    <div class="campaign-item">
+      <p class="campaign-num">02</p>
+      <div>
+        <p class="campaign-title">Herbalife Ritzy Life — Influencer Launch</p>
+        <p class="campaign-desc">Built the influencer marketing campaign for the launch of Herbalife's new Ritzy Life skincare range entirely from scratch. Identified the right creators for the category, developed briefs, managed relationships, and oversaw the full rollout — requiring a completely different skill set from performance marketing and a strong understanding of the wellness and beauty creator landscape.</p>
+      </div>
+      <span class="campaign-tag">Influencer</span>
+    </div>
+
+    <div class="campaign-item">
+      <p class="campaign-num">03</p>
+      <div>
+        <p class="campaign-title">Unlock — 360° Brand Build</p>
+        <p class="campaign-desc">A rare opportunity to build a brand completely from the ground up — not just execute for an existing one. Involved in every layer: brand identity and visual language, tone of voice, website architecture and development, and social media presence. A project that tested and stretched creative thinking, strategic instinct, and execution ability simultaneously.</p>
+      </div>
+      <span class="campaign-tag">Brand Identity</span>
+    </div>
+
+    <div class="campaign-item">
+      <p class="campaign-num">04</p>
+      <div>
+        <p class="campaign-title">Mayfair — Project Launch Identity</p>
+        <p class="campaign-desc">Went beyond the usual account brief for this one — was involved in naming the residential development and shaping its overall brand and creative language. A project where the work started before any assets were made, with thinking about what the development should mean and how it should feel to its audience.</p>
+      </div>
+      <span class="campaign-tag">Creative Direction</span>
+    </div>
+
+    <div class="campaign-item">
+      <p class="campaign-num">05</p>
+      <div>
+        <p class="campaign-title">Dairy Day — Quick Commerce Expansion</p>
+        <p class="campaign-desc">Managed the brand's simultaneous launch across multiple quick commerce platforms — Blinkit, Zepto, and others — across multiple Indian cities, while also coordinating an on-ground activation in Hyderabad. A complex, multi-channel, multi-geography rollout requiring careful coordination and sharp delivery management.</p>
+      </div>
+      <span class="campaign-tag">Multi-channel</span>
+    </div>
+
+    <div class="campaign-item">
+      <p class="campaign-num">06</p>
+      <div>
+        <p class="campaign-title">Strand Life Genomics — Category Creation</p>
+        <p class="campaign-desc">Designed an influencer marketing strategy for a brand operating in a category most consumers had never encountered before — genomic wellness. The challenge was identifying creators who could bridge science and lifestyle credibly, and building a campaign that educated without alienating. A genuinely novel brief that required original strategic thinking.</p>
+      </div>
+      <span class="campaign-tag">Strategy</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">05 — Let's Connect</p>
+  <h2 class="section-title">Let's build<br><em>something.</em></h2>
+  <p class="contact-desc">
+    Always open to the right conversations — whether that's a new role, a collaboration, or just a good brand chat.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:malusaretejaswini1704@gmail.com" class="contact-link contact-link-primary">
+      malusaretejaswini1704@gmail.com
+    </a>
+    <a href="tel:+919022684930" class="contact-link contact-link-secondary">
+      +91 90226 84930
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Tejaswini Malusare</p>
+  <p>Brand &amp; Creative Strategist · Mumbai</p>
+</footer>
+
+<script>
+  function showCategory(id, btn) {
+    document.querySelectorAll('.brand-category-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('cat-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
